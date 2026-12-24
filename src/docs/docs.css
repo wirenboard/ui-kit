@@ -1,0 +1,193 @@
+.docs-hint {
+    color: var(--text-color);
+    margin-bottom: 16px;
+}
+
+.docs-hint code,
+.docs-typeRow code {
+    font-size: 12px;
+}
+
+.docs-heading {
+    color: var(--text-color);
+    font-size: 18px;
+    font-weight: 600;
+    margin: 24px 0 12px;
+}
+
+.docs-tokenGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 8px;
+}
+
+.docs-token {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 10px;
+    align-items: center;
+    padding: 8px;
+    border-radius: var(--container-border-radius);
+    background: var(--container-background);
+    box-shadow: var(--container-box-shadow);
+    color: var(--text-color);
+}
+
+.docs-swatch {
+    grid-row: span 2;
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: repeating-conic-gradient(var(--border-color) 0 25%, transparent 0 50%) 0 0 / 10px 10px;
+}
+
+.docs-tokenName {
+    font-size: 12px;
+    word-break: break-all;
+}
+
+.docs-tokenValue {
+    font-size: 11px;
+    color: var(--gray-color);
+    word-break: break-all;
+}
+
+.docs-typography {
+    color: var(--text-color);
+}
+
+.docs-typeRow {
+    display: flex;
+    gap: 24px;
+    align-items: baseline;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.docs-typeRow code {
+    width: 160px;
+    flex-shrink: 0;
+    color: var(--gray-color);
+}
+
+.docs-iconGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+}
+
+.docs-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 6px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--container-border-radius);
+    background: var(--container-background);
+    color: var(--text-color);
+}
+
+.docs-icon:hover,
+.docs-icon:focus-visible {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.docs-iconName {
+    font-size: 11px;
+    word-break: break-all;
+}
+
+.docs-logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+}
+
+.docs-logo {
+    padding: 24px;
+    border-radius: var(--container-border-radius);
+}
+
+.docs-logo svg {
+    display: block;
+    height: 48px;
+    width: auto;
+}
+
+.docs-logoDark {
+    background: #1c2236;
+}
+
+.docs-guide {
+    max-width: 860px;
+    color: var(--text-color);
+}
+
+.docs-guide code {
+    font-size: 12px;
+}
+
+.docs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-left: 20px;
+}
+
+.docs-roles {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.docs-role {
+    display: grid;
+    grid-template-columns: 24px 180px 1fr;
+    gap: 12px;
+    align-items: center;
+}
+
+.docs-roleSwatch {
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--input-border-color);
+    border-radius: 6px;
+}
+
+.docs-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.docs-table th,
+.docs-table td {
+    padding: 8px 12px 8px 0;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+}
+
+.docs-shapes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.docs-shape {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    background: var(--container-background);
+}
+
+.docs-page-en .docs-textRu,
+.docs-page-ru .docs-textEn {
+    display: none;
+}

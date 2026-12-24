@@ -1,0 +1,55 @@
+@import 'themes/light.css';
+@import 'themes/dark.css';
+@import 'themes/bootstrap.css';
+@import 'variables.css';
+@import 'fonts.css';
+@import 'animations.css';
+@import 'reset.css';
+
+body {
+    font-family: var(--font);
+    background: var(--background-color);
+    color: var(--text-color);
+    font-size: var(--font-size-medium);
+    line-height: 1.45em;
+}
+
+:focus {
+    outline: 0;
+}
+
+label {
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
+button {
+    line-height: 1.45em;
+}
+
+button:not(:disabled) {
+    cursor: pointer;
+}
+
+a {
+    color: var(--link-color);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    border: 0
+}
+
+.wb-themeScope {
+    font-family: var(--font);
+    font-size: var(--font-size-medium);
+    line-height: 1.45em;
+    color: var(--text-color);
+    background: var(--background-color);
+}

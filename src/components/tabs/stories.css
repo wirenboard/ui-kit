@@ -1,0 +1,22 @@
+.tabsStory-vertical {
+    display: flex;
+    flex-direction: row;
+}
+
+.tabsStory-vertical .tabs {
+    flex-shrink: 0;
+    width: 220px;
+}
+
+.tabsStory-vertical .tabsStory-content {
+    flex-grow: 1;
+    margin-left: 15px;
+}
+
+.tabsStory-horizontal .tabsStory-content {
+    padding-top: 12px;
+}
+
+.tabsStory-content {
+    color: var(--text-color);
+}
