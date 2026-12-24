@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1](https://github.com/wirenboard/ui-kit/compare/v1.0.0...v1.0.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* make the swap icon follow the text color ([1ecbd54](https://github.com/wirenboard/ui-kit/commit/1ecbd54f60abd6c6a7f18c80d40ad18ac0202e20))
+* make the swap icon follow the text color ([99f0c1f](https://github.com/wirenboard/ui-kit/commit/99f0c1f5a4ee4ca55339e4d307587c09ff7d8a7b))
+
 ## 1.0.0 (2026-12-24)
 
 
