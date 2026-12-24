@@ -1,6 +1,6 @@
 {
   "name": "@wirenboard/ui-kit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Wiren Board UI kit: React components, icons, fonts, themes and layouts",
   "type": "module",
   "license": "MIT",
