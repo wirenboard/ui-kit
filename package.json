@@ -1,0 +1,106 @@
+{
+  "name": "@wirenboard/ui-kit",
+  "version": "0.0.0",
+  "description": "Wiren Board UI kit: React components, icons, fonts, themes and layouts",
+  "type": "module",
+  "license": "MIT",
+  "author": "Wiren Board team",
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "build": "rimraf dist && vite build && node scripts/copy-static.mjs",
+    "build:storybook": "storybook build -o storybook-static",
+    "test": "vitest run --project unit",
+    "test:watch": "vitest --project unit",
+    "lint": "eslint --cache --cache-location .eslintcache",
+    "lint:fix": "eslint --fix",
+    "check:types": "tsc --noEmit",
+    "icons": "node scripts/generate-icons.mjs",
+    "prepublishOnly": "npm run build",
+    "test:storybook": "vitest run --project storybook"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wirenboard/ui-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wirenboard/ui-kit/issues"
+  },
+  "homepage": "https://wirenboard.github.io/ui-kit/",
+  "keywords": [
+    "wirenboard",
+    "react",
+    "ui-kit",
+    "components"
+  ],
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./icons": {
+      "types": "./dist/icons/index.d.ts",
+      "import": "./dist/icons/index.js"
+    },
+    "./styles.css": "./dist/assets/styles/index.css",
+    "./breakpoints.css": "./dist/breakpoints.css",
+    "./icons/*.svg": "./dist/assets/icons/*.svg",
+    "./images/*.svg": "./dist/assets/images/*.svg",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@daypicker/react": "10.0.1",
+    "@floating-ui/react": "0.27.19",
+    "@zxcvbn-ts/core": "3.0.4",
+    "@zxcvbn-ts/language-common": "3.0.4",
+    "classnames": "2.5.1",
+    "date-fns": "4.3.0",
+    "react-imask": "7.6.1",
+    "react-select": "5.10.2"
+  },
+  "devDependencies": {
+    "@csstools/postcss-global-data": "4.0.0",
+    "@storybook/addon-a11y": "^11.1.0",
+    "@storybook/addon-docs": "^11.1.0",
+    "@storybook/addon-vitest": "^11.1.0",
+    "@storybook/react-vite": "^11.1.0",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.2",
+    "@types/node": "25.9.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.0.2",
+    "@vitest/browser": "^5.0.5",
+    "@vitest/browser-playwright": "^5.0.5",
+    "@vitest/eslint-plugin": "1.6.23",
+    "@wirenboard/eslint": "1.7.0",
+    "autoprefixer": "10.5.0",
+    "eslint": "9.39.1",
+    "happy-dom": "21.0.4",
+    "playwright": "^1.66.1",
+    "postcss": "^8.5.35",
+    "postcss-custom-media": "12.0.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remark-gfm": "^4.0.1",
+    "rimraf": "6.1.4",
+    "storybook": "^11.1.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.6",
+    "vite-plugin-dts": "5.1.2",
+    "vite-plugin-svgr": "5.2.0",
+    "vitest": "5.0.5"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  }
+}

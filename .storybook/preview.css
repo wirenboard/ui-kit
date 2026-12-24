@@ -1,0 +1,12 @@
+html,
+body {
+    min-height: 100%;
+}
+
+.sb-show-main.sb-main-padded {
+    background: var(--background-color);
+}
+
+.docs-story {
+    background: var(--background-color);
+}

@@ -1,0 +1,179 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { En, Ru } from './locale';
+
+<Meta title="Introduction" />
+
+# @wirenboard/ui-kit
+
+<En>
+
+React components, icons, the Roboto font, color themes and page layouts of Wiren Board web interfaces.
+
+</En>
+<Ru>
+
+React-компоненты, иконки, шрифт Roboto, цветовые темы и макеты страниц для веб-интерфейсов Wiren Board.
+
+</Ru>
+
+<En>
+
+## Installation
+
+</En>
+<Ru>
+
+## Установка
+
+</Ru>
+
+```sh
+npm install @wirenboard/ui-kit
+```
+
+<En>
+
+`react` and `react-dom` (18 or 19) are peer dependencies. The package is ESM, made for Vite (or another
+bundler that handles CSS imports from `node_modules`).
+
+</En>
+<Ru>
+
+`react` и `react-dom` (18 или 19) — peer-зависимости. Пакет в формате ESM и рассчитан на Vite или другой
+сборщик, который умеет импортировать CSS из `node_modules`.
+
+</Ru>
+
+<En>
+
+## Connecting
+
+Wrap the application in `UiKitProvider` once. It connects the global styles and the font, puts the theme on
+`<html data-theme="…">`, gives the components the language and the router link, and renders the root for
+tooltips and popups.
+
+</En>
+<Ru>
+
+## Подключение
+
+Один раз оберните приложение в `UiKitProvider`. Он подключает глобальные стили и шрифт, ставит тему на
+`<html data-theme="…">`, передаёт компонентам язык и ссылку роутера и создаёт контейнер для подсказок
+и всплывающих окон.
+
+</Ru>
+
+```tsx
+import { Link } from 'react-router-dom';
+import { Button, UiKitProvider } from '@wirenboard/ui-kit';
+
+export const App = () => (
+  <UiKitProvider theme="system" locale="ru" linkComponent={Link}>
+    <Button label="Сохранить" />
+  </UiKitProvider>
+);
+```
+
+<En>
+
+| Prop            | Default      | Description                                                                         |
+|-----------------|--------------|-------------------------------------------------------------------------------------|
+| `theme`         | `'light'`    | `light`, `dark`, `bootstrap` or `system` (follows `prefers-color-scheme`)           |
+| `locale`        | first lang   | Language code for the built-in strings: `en`, `ru`; `ru-RU` picks `ru`              |
+| `languages`     | `[en, ru]`   | Your own languages; missing strings fall back to English                            |
+| `translations`  | —            | Overrides of single built-in strings                                                |
+| `linkComponent` | `<a href>`   | Router link for `ButtonLink` and table row links, e.g. react-router `Link`          |
+| `themeTarget`   | `'document'` | `wrapper` scopes the theme to a `<div>` instead of `<html>`                         |
+
+`useTheme()` returns the current `theme` and `resolvedTheme`, `useTranslation()` the kit's `t`.
+
+</En>
+<Ru>
+
+| Проп            | По умолчанию | Описание                                                                                   |
+|-----------------|--------------|--------------------------------------------------------------------------------------------|
+| `theme`         | `'light'`    | `light`, `dark`, `bootstrap` или `system` (следует за `prefers-color-scheme`)              |
+| `locale`        | первый язык  | Код языка встроенных строк: `en`, `ru`; для `ru-RU` берётся `ru`                           |
+| `languages`     | `[en, ru]`   | Свой список языков; недостающие строки берутся из английского                              |
+| `translations`  | —            | Замена отдельных встроенных строк                                                          |
+| `linkComponent` | `<a href>`   | Ссылка роутера для `ButtonLink` и ссылок в строках таблицы, например `Link` из react-router |
+| `themeTarget`   | `'document'` | `wrapper` применяет тему к обёртке `<div>`, а не к `<html>`                                |
+
+`useTheme()` возвращает текущие `theme` и `resolvedTheme`, `useTranslation()` — функцию `t` кита.
+
+</Ru>
+
+## Tree shaking
+
+<En>
+
+Every component, icon and stylesheet is a separate module, and the styles of a component are imported by
+its module. A bundle gets only the components that are imported — together with their CSS.
+
+</En>
+<Ru>
+
+Каждый компонент, иконка и файл стилей — отдельный модуль, а стили компонента импортирует он сам.
+В сборку попадают только импортированные компоненты вместе с их CSS.
+
+</Ru>
+
+```tsx
+import { Button, Dialog } from '@wirenboard/ui-kit';
+import { CloseIcon, TrashIcon } from '@wirenboard/ui-kit/icons';
+```
+
+<En>
+
+## Styles in your own CSS
+
+Use the theme variables (see **Foundations → Colors and tokens**): `color: var(--text-color)`.
+For the breakpoints, connect the custom media with
+[postcss-custom-media](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-custom-media)
+and `@csstools/postcss-global-data` from `@wirenboard/ui-kit/breakpoints.css`:
+
+</En>
+<Ru>
+
+## Стили в своём CSS
+
+Используйте переменные темы (см. **Основы → Цвета и переменные**): `color: var(--text-color)`.
+Чтобы использовать ширины экранов, подключите custom media через
+[postcss-custom-media](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-custom-media)
+и `@csstools/postcss-global-data` из `@wirenboard/ui-kit/breakpoints.css`:
+
+</Ru>
+
+```css
+@media (--max-mobile-width) { … }
+```
+
+<En>
+
+The same widths for JS: `MAX_MOBILE_WIDTH`, `MIN_TABLET_WIDTH`, … from `@wirenboard/ui-kit`.
+
+</En>
+<Ru>
+
+Те же ширины для JS: `MAX_MOBILE_WIDTH`, `MIN_TABLET_WIDTH`, … из `@wirenboard/ui-kit`.
+
+</Ru>
+
+<En>
+
+## Layouts
+
+- `AppLayout` — the shell: the menu (`Navigation`), the page area, a panel at the bottom or on the right.
+- `PageLayout` — a page with a title, actions, errors, access check and loading states.
+- `AuthLayout` — the frame of sign-in, sign-up and password reset pages; `LoginForm` — a ready sign-in page on it.
+
+</En>
+<Ru>
+
+## Макеты
+
+- `AppLayout` — каркас приложения: меню (`Navigation`), область страницы, панель снизу или справа.
+- `PageLayout` — страница с заголовком, действиями, ошибками, проверкой доступа и состояниями загрузки.
+- `AuthLayout` — каркас страниц входа, регистрации и сброса пароля; `LoginForm` — готовая страница входа на его основе.
+
+</Ru>

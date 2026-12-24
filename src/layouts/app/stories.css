@@ -1,0 +1,21 @@
+.appLayoutStory-panel {
+    height: 160px;
+    flex-shrink: 0;
+    padding: 12px;
+    color: var(--text-color);
+    background: var(--container-background);
+    border-top: 1px solid var(--border-color);
+}
+
+.appLayoutStory-panelRight {
+    height: auto;
+    width: 320px;
+    border-top: 0;
+    border-left: 1px solid var(--border-color);
+}
+
+.appLayoutStory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--content-gap);
+}
