@@ -69,6 +69,7 @@ Structure:
 - `src/layouts/` — `AppLayout`, `PageLayout`, `AuthLayout` / `LoginForm`.
 - `src/provider/` — `UiKitProvider` and its hooks; `src/i18n/` — built-in strings.
 - `src/assets/` — icons, fonts, images, global styles and themes (`styles/themes/*.css`).
+  Most icons come from [Tabler Icons](https://tabler.io/icons) (MIT, `src/assets/icons/LICENSE-tabler`).
 - `src/docs/` — the Foundations pages of the Storybook.
 
 ## Releases

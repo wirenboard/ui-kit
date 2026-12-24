@@ -1,5 +1,15 @@
+import { FloatingFocusManager, useFloating } from '@floating-ui/react';
 import classNames from 'classnames';
-import { type MouseEvent, type PropsWithChildren, useCallback, useEffect, useId, useRef, useState } from 'react';
+import {
+  type MouseEvent,
+  type PropsWithChildren,
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import { createPortal } from 'react-dom';
 import CloseIcon from '@/assets/icons/close-circle.svg';
 import { Confirm } from '@/components/confirm';
@@ -53,7 +63,8 @@ export const Drawer = ({
 }: PropsWithChildren<DrawerProps>) => {
   const { t } = useTranslation();
   const headingId = useId();
-  const drawerRef = useRef<HTMLDivElement>(null);
+  const { context, refs } = useFloating({ open: isOpened });
+  const openerRef = useRef<HTMLElement>(null);
   const [isConfirmingClose, setIsConfirmingClose] = useState(false);
   const resolvedWidth = useResponsiveWidth(width);
 
@@ -66,9 +77,19 @@ export const Drawer = ({
     };
   }, [isOpened]);
 
+  useLayoutEffect(() => {
+    if (isOpened) openerRef.current = document.activeElement as HTMLElement;
+  }, [isOpened]);
+
+  // Returned here, not by the focus manager: it skips the return when the focus is in the Confirm that
+  // closes together with the drawer. A focus that was moved elsewhere on close is left alone.
   useEffect(() => {
     if (!isOpened) return;
-    drawerRef.current?.focus();
+    return () => {
+      if (document.activeElement === document.body) {
+        openerRef.current?.focus({ preventScroll: true });
+      }
+    };
   }, [isOpened]);
 
   const attemptClose = useCallback(() => {
@@ -93,13 +114,13 @@ export const Drawer = ({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       const overlays = document.querySelectorAll('.drawer-overlay');
-      if (overlays[overlays.length - 1] === drawerRef.current?.closest('.drawer-overlay')) {
+      if (overlays[overlays.length - 1] === refs.floating.current?.closest('.drawer-overlay')) {
         attemptClose();
       }
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpened, attemptClose]);
+  }, [isOpened, attemptClose, refs]);
 
   const handleOverlayClick = useCallback((e: MouseEvent) => {
     if (!isOverlayCloseDisabled && e.target === e.currentTarget) {
@@ -111,50 +132,52 @@ export const Drawer = ({
 
   return createPortal(
     <div className="drawer-overlay" onClick={handleOverlayClick}>
-      <div
-        ref={drawerRef}
-        role="dialog"
-        className={classNames('drawer', className)}
-        aria-labelledby={headingId}
-        aria-modal="true"
-        style={{ width: `${resolvedWidth}px` }}
-        tabIndex={-1}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <header className="drawer-header">
-          <h3 id={headingId} className="drawer-title">
-            {heading}
-          </h3>
-          <div className="drawer-headerActions">
-            {headerActions}
-            {showCloseButton && (
-              <button className="drawer-close" aria-label={t('common.buttons.close')} onClick={attemptClose}>
-                <Icon icon={CloseIcon} size={IconSize.Large} />
-              </button>
-            )}
-          </div>
-        </header>
-
-        <div className="drawer-content">
-          {children}
-        </div>
-
-        {footerActions && (
-          <div className="drawer-footer">
-            {footerActions}
-          </div>
-        )}
-
-        <Confirm
-          isOpened={isConfirmingClose}
-          acceptLabel={t('drawer.labels.discard')}
-          confirmCallback={confirmClose}
-          closeCallback={cancelClose}
-          isOverlayCloseDisabled
+      <FloatingFocusManager context={context} initialFocus={refs.floating} returnFocus={false} modal>
+        <div
+          ref={refs.setFloating}
+          role="dialog"
+          className={classNames('drawer', className)}
+          aria-labelledby={headingId}
+          aria-modal="true"
+          style={{ width: `${resolvedWidth}px` }}
+          tabIndex={-1}
+          onClick={(e) => e.stopPropagation()}
         >
-          <p>{t('drawer.labels.unsaved-changes')}</p>
-        </Confirm>
-      </div>
+          <header className="drawer-header">
+            <h3 id={headingId} className="drawer-title">
+              {heading}
+            </h3>
+            <div className="drawer-headerActions">
+              {headerActions}
+              {showCloseButton && (
+                <button className="drawer-close" aria-label={t('common.buttons.close')} onClick={attemptClose}>
+                  <Icon icon={CloseIcon} size={IconSize.Large} />
+                </button>
+              )}
+            </div>
+          </header>
+
+          <div className="drawer-content">
+            {children}
+          </div>
+
+          {footerActions && (
+            <div className="drawer-footer">
+              {footerActions}
+            </div>
+          )}
+
+          <Confirm
+            isOpened={isConfirmingClose}
+            acceptLabel={t('drawer.labels.discard')}
+            confirmCallback={confirmClose}
+            closeCallback={cancelClose}
+            isOverlayCloseDisabled
+          >
+            <p>{t('drawer.labels.unsaved-changes')}</p>
+          </Confirm>
+        </div>
+      </FloatingFocusManager>
     </div>,
     document.body,
   );
