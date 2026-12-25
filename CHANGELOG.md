@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/wirenboard/ui-kit/compare/v1.0.1...v1.0.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* keep the focus inside an open drawer, unify the icon style ([6c40a77](https://github.com/wirenboard/ui-kit/commit/6c40a770ee3afc2f09b1cc843a6ec73699c218aa))
+
 ## [1.0.1](https://github.com/wirenboard/ui-kit/compare/v1.0.0...v1.0.1) (2026-12-24)
 
 
